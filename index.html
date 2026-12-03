@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Local Connect Service Mumbai - Mumbai ke local service providers ko dhoondhein.">
+<title>Local Connect Service Mumbai</title>
+<style>
+:root{--navy:#12263a;--blue:#1769aa;--mint:#e9f7f2;--ink:#17212b;--muted:#637181;--line:#e5eaf0;--bg:#f6f8fb}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800;color:var(--navy);font-size:20px;line-height:1.1}.brand span{display:block;color:var(--blue);font-size:11px;letter-spacing:1.5px;margin-top:5px}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#34465a;text-decoration:none;font-size:14px;font-weight:600}
+.btn{display:inline-block;background:var(--blue);color:white;border:0;border-radius:10px;padding:12px 17px;text-decoration:none;font-weight:700;cursor:pointer}
+.btn.secondary{background:#fff;color:var(--blue);border:1px solid #cbdced}
+.hero{background:linear-gradient(120deg,#102b45,#1769aa);color:#fff;padding:62px 20px 54px}
+.wrap{max-width:1120px;margin:auto}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 14px;max-width:720px}.hero p{color:#e0edf8;max-width:650px;margin:0 0 25px;font-size:17px}
+.searchbox{background:#fff;border-radius:14px;padding:10px;display:flex;gap:9px;max-width:800px;box-shadow:0 12px 30px #061b3033}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:9px;padding:12px;width:100%;background:white;color:var(--ink)}
+.searchbox input{border:0;min-width:0}.searchbox select{max-width:190px;border:0;border-left:1px solid var(--line);border-radius:0}
+section{padding:42px 20px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}.section-head h2{margin:0;font-size:26px;color:var(--navy)}.muted{color:var(--muted);font-size:14px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;cursor:pointer}.cat:hover{border-color:#8bb9df;transform:translateY(-2px)}.cat .emoji{font-size:27px}.cat strong{display:block;margin-top:7px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.tag{display:inline-block;background:var(--mint);color:#17634b;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}.card h3{margin:10px 0 3px}.card p{margin:5px 0;color:var(--muted);font-size:14px}
+.callout{background:#eaf3fb;border-radius:18px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px}.callout h2{margin:0 0 7px;color:var(--navy)}
+.content{max-width:760px}.content h2{color:var(--navy)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{background:#fff;border:1px solid var(--line);padding:18px;border-radius:13px}
+form{display:grid;gap:12px;background:#fff;border:1px solid var(--line);padding:20px;border-radius:14px;max-width:650px}label{font-weight:700;font-size:14px}label input,label select,label textarea{display:block;margin-top:5px;font-weight:400}
+footer{background:#10263b;color:#dbe7f1;padding:30px 20px}footer a{color:#fff}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.notice{font-size:12px;color:var(--muted);margin-top:12px}.empty{display:none;padding:18px;background:#fff;border-radius:12px;color:var(--muted)}
+@media(max-width:720px){nav{display:none}.categories{grid-template-columns:repeat(2,1fr)}.cards,.steps{grid-template-columns:1fr}.searchbox{flex-direction:column}.searchbox select{max-width:none;border:0;border-top:1px solid var(--line)}.section-head{align-items:start;flex-direction:column}.callout{align-items:flex-start;flex-direction:column}.hero{padding-top:44px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+ <div class="brand">Local Connect <span>SERVICE MUMBAI</span></div>
+ <nav><a href="#home">Home</a><a href="#categories">Services</a><a href="#listings">Find a Service</a><a href="#how">How it works</a><a href="#add">Add Business</a></nav>
+ <a class="btn" href="#add">List Your Business</a>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap">
+ <h1>Mumbai mein local services, ab ek hi jagah.</h1>
+ <p>Find nearby electricians, plumbers, repair services, salons and more. Apne area ke local service providers ko aasani se dhoondhein.</p>
+ <div class="searchbox">
+  <input id="search" placeholder="Search service: plumber, salon, AC repair..." aria-label="Search services">
+  <select id="area" aria-label="Select area"><option value="">All Mumbai areas</option><option>Andheri</option><option>Bandra</option><option>Borivali</option><option>Dadar</option><option>Goregaon</option><option>Malad</option><option>Mulund</option><option>Thane</option><option>Vikhroli</option></select>
+  <button class="btn" onclick="filterCards()">Search</button>
+ </div>
+ <p class="notice" style="color:#d9e9f6">Hindi + English | Mumbai, Maharashtra</p>
+</div></section>
+
+<section id="categories"><div class="wrap">
+ <div class="section-head"><div><h2>Popular Services</h2><div class="muted">Apni zaroorat ke hisaab se category chunein.</div></div></div>
+ <div class="categories">
+  <div class="cat" onclick="choose('Electrician')"><div class="emoji">⚡</div><strong>Electrician</strong><span class="muted">इलेक्ट्रीशियन</span></div>
+  <div class="cat" onclick="choose('Plumber')"><div class="emoji">🔧</div><strong>Plumber</strong><span class="muted">प्लम्बर</span></div>
+  <div class="cat" onclick="choose('AC Repair')"><div class="emoji">❄️</div><strong>AC Repair</strong><span class="muted">एसी रिपेयर</span></div>
+  <div class="cat" onclick="choose('Mobile Repair')"><div class="emoji">📱</div><strong>Mobile Repair</strong><span class="muted">मोबाइल रिपेयर</span></div>
+  <div class="cat" onclick="choose('Salon')"><div class="emoji">💇</div><strong>Salon</strong><span class="muted">सैलून</span></div>
+  <div class="cat" onclick="choose('Tailor')"><div class="emoji">🧵</div><strong>Tailor</strong><span class="muted">टेलर</span></div>
+  <div class="cat" onclick="choose('Computer Repair')"><div class="emoji">💻</div><strong>Computer Repair</strong><span class="muted">कंप्यूटर रिपेयर</span></div>
+  <div class="cat" onclick="choose('Cleaning')"><div class="emoji">🧹</div><strong>Cleaning</strong><span class="muted">सफाई सेवा</span></div>
+ </div>
+</div></section>
+
+<section id="listings"><div class="wrap">
+ <div class="section-head"><div><h2>Explore Local Businesses</h2><div class="muted">Demo cards — launch se pehle verified businesses add karein.</div></div></div>
+ <div class="cards" id="cards">
+  <article class="card" data-service="Electrician" data-area="Goregaon"><span class="tag">SAMPLE LISTING</span><h3>Local Electrician</h3><p>Service: Electrician</p><p>Area: Goregaon</p><p>Contact details owner verification ke baad add honge.</p></article>
+  <article class="card" data-service="Plumber" data-area="Andheri"><span class="tag">SAMPLE LISTING</span><h3>Local Plumbing Service</h3><p>Service: Plumber</p><p>Area: Andheri</p><p>Contact details owner verification ke baad add honge.</p></article>
+  <article class="card" data-service="AC Repair" data-area="Malad"><span class="tag">SAMPLE LISTING</span><h3>AC Repair Service</h3><p>Service: AC Repair</p><p>Area: Malad</p><p>Contact details owner verification ke baad add honge.</p></article>
+ </div><div class="empty" id="empty">Is search ke liye abhi koi listing nahi hai. Try another service or area.</div>
+ <p class="notice">Note: Upar ke sample listings real businesses nahi hain. Inhe actual providers ki permission aur details se replace karein.</p>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <div class="section-head"><div><h2>How It Works / Kaise kaam karta hai?</h2><div class="muted">Simple steps for customers and local businesses.</div></div></div>
+ <div class="steps"><div class="step"><h3>1. Search</h3><p class="muted">Service aur apna Mumbai area search karein.</p></div><div class="step"><h3>2. Compare</h3><p class="muted">Available business details aur service information dekhein.</p></div><div class="step"><h3>3. Contact</h3><p class="muted">Business owner se directly baat karke service confirm karein.</p></div></div>
+</div></section>
+
+<section id="add"><div class="wrap">
+ <div class="section-head"><div><h2>Apna Business List Karein</h2><div class="muted">Mumbai ke business owners apni details bhej sakte hain.</div></div></div>
+ <form id="businessForm">
+  <label>Business name / बिज़नेस का नाम<input required name="business" placeholder="e.g. Khan Electrical Services"></label>
+  <label>Service category<select required name="service"><option value="">Choose service</option><option>Electrician</option><option>Plumber</option><option>AC Repair</option><option>Mobile Repair</option><option>Salon</option><option>Tailor</option><option>Computer Repair</option><option>Cleaning</option><option>Other</option></select></label>
+  <label>Mumbai area / इलाका<input required name="area" placeholder="e.g. Goregaon West"></label>
+  <label>Contact number<input required name="phone" inputmode="tel" placeholder="Business phone number"></label>
+  <label>Short description<textarea name="description" rows="3" placeholder="Aap kaunsi service dete hain?"></textarea></label>
+  <button class="btn" type="submit">Prepare Listing Request</button>
+  <p class="notice">Demo form: submit karne par details aapke device par text ke roop mein dikhegi. Abhi data website owner ko send ya online save nahi hota.</p>
+ </form>
+ <div id="formResult" class="card" style="display:none;margin-top:14px;max-width:650px"></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div><strong>Local Connect Service Mumbai</strong><p class="muted" style="color:#c2d0dc">Mumbai local services directory | Hindi + English</p></div><div><a href="#home">Home</a> · <a href="#add">List your business</a><p class="notice" style="color:#c2d0dc">Independent directory. Verify service provider details before hiring.</p></div></div></footer>
+<script>
+function filterCards(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const a=document.getElementById('area').value.toLowerCase();
+ let shown=0;
+ document.querySelectorAll('#cards .card').forEach(c=>{
+  const matchQ=!q || (c.dataset.service+' '+c.innerText).toLowerCase().includes(q);
+  const matchA=!a || c.dataset.area.toLowerCase()===a;
+  c.style.display=matchQ&&matchA?'block':'none'; if(matchQ&&matchA)shown++;
+ });
+ document.getElementById('empty').style.display=shown?'none':'block';
+ document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+}
+function choose(v){document.getElementById('search').value=v;filterCards()}
+document.getElementById('businessForm').addEventListener('submit',function(e){
+ e.preventDefault();const d=new FormData(this);
+ const lines=['LOCAL CONNECT SERVICE MUMBAI — LISTING REQUEST','Business: '+d.get('business'),'Service: '+d.get('service'),'Area: '+d.get('area'),'Phone: '+d.get('phone'),'Description: '+d.get('description')];
+ const out=document.getElementById('formResult');out.style.display='block';
+ out.innerHTML='<h3>Request details prepared</h3><p class="muted">Is text ko copy karke website owner ko bhejein. Form abhi online submit nahi hota.</p><pre style="white-space:pre-wrap;font-family:inherit"></pre><button class="btn" type="button" id="copyBtn">Copy details</button>';
+ out.querySelector('pre').textContent=lines.join('\n');
+ document.getElementById('copyBtn').onclick=()=>navigator.clipboard.writeText(lines.join('\n')).then(()=>alert('Copied!')).catch(()=>alert(lines.join('\n')));
+});
+</script>
+</body></html>
